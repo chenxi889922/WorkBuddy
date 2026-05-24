@@ -1,0 +1,34 @@
+/* pages/profile/profile.wxss */
+.container { background: #f5f5f5; min-height: 100vh; }
+
+.header {
+  background: linear-gradient(135deg, #1a73e8, #4a9af5);
+  padding: 64rpx 36rpx 48rpx; display: flex; align-items: center; color: #fff;
+}
+.avatar {
+  width: 104rpx; height: 104rpx; border-radius: 50%;
+  background: rgba(255,255,255,0.25); display: flex; align-items: center;
+  justify-content: center; font-size: 44rpx; margin-right: 28rpx; flex-shrink: 0;
+}
+.info { flex: 1; }
+.nickname { font-size: 36rpx; font-weight: bold; }
+.uid { font-size: 22rpx; opacity: 0.7; margin-top: 8rpx; word-break: break-all; }
+
+.menu-card { background: #fff; margin: 24rpx 28rpx; border-radius: 16rpx; overflow: hidden; }
+.menu-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 30rpx 32rpx; border-bottom: 1rpx solid #f0f0f0;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-left { display: flex; align-items: center; font-size: 30rpx; color: #333; }
+.menu-icon { margin-right: 18rpx; font-size: 34rpx; }
+.menu-right { display: flex; align-items: center; font-size: 26rpx; color: #999; }
+.status-dot { width: 16rpx; height: 16rpx; border-radius: 50%; margin-right: 10rpx; }
+.status-dot.on { background: #4caf50; }
+.status-dot.off { background: #ccc; }
+.status-text { margin-right: 8rpx; }
+.arrow { font-size: 34rpx; color: #ccc; }
+
+.footer { text-align: center; padding: 48rpx 0; }
+.app-name { font-size: 26rpx; color: #bbb; margin-bottom: 8rpx; }
+.copyright { font-size: 22rpx; color: #ccc; }

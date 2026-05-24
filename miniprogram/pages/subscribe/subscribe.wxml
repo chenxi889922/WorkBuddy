@@ -1,0 +1,58 @@
+<!--pages/subscribe/subscribe.wxml - 订阅页-->
+<view class="container">
+  <view class="header-card">
+    <view class="icon">🔔</view>
+    <view class="title">每周房价周报推送</view>
+    <view class="desc">每周一上午 09:00，将南宁最新房价变化推送到你的微信服务通知</view>
+  </view>
+
+  <!-- 区域选择 -->
+  <view class="section">
+    <view class="section-title">选择订阅区域（可选）</view>
+    <view class="district-tags">
+      <view
+        class="tag {{selectedDistrict === '' ? 'active' : ''}}"
+        bindtap="selectDistrict"
+        data-name=""
+      >全市</view>
+      <view
+        wx:for="{{districts}}"
+        wx:key="*this"
+        class="tag {{selectedDistrict === item ? 'active' : ''}}"
+        bindtap="selectDistrict"
+        data-name="{{item}}"
+      >{{item}}</view>
+    </view>
+    <view class="tip">不选择默认为接收全市周报</view>
+  </view>
+
+  <!-- 订阅按钮 -->
+  <view class="action-section">
+    <button
+      wx:if="{{!isSubscribed}}"
+      class="subscribe-btn"
+      bindtap="handleSubscribe"
+      disabled="{{loading}}"
+    >立即订阅周报</button>
+
+    <button
+      wx:else
+      class="unsubscribe-btn"
+      bindtap="handleUnsubscribe"
+      disabled="{{loading}}"
+    >取消订阅</button>
+  </view>
+
+  <!-- 说明 -->
+  <view class="info-card">
+    <view class="info-title">关于订阅消息</view>
+    <view class="info-item">· 订阅后，每周一 09:00 自动推送</view>
+    <view class="info-item">· 可随时取消订阅</view>
+    <view class="info-item">· 数据来源：南宁市房产交易数据</view>
+    <view class="info-item">· 推送内容：各区域均价 + 涨跌情况</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-mask">
+    <view class="loading-spinner"></view>
+  </view>
+</view>

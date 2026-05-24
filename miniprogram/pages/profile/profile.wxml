@@ -1,0 +1,45 @@
+<!--pages/profile/profile.wxml - 我的页面-->
+<view class="container">
+  <view class="header">
+    <view class="avatar">{{avatarText}}</view>
+    <view class="info">
+      <view class="nickname">{{nickname}}</view>
+      <view class="uid">openid: {{openidShort}}</view>
+    </view>
+  </view>
+
+  <view class="menu-card">
+    <view class="menu-item" bindtap="goSubscribe">
+      <view class="menu-left">
+        <text class="menu-icon">🔔</text>
+        <text>订阅状态</text>
+      </view>
+      <view class="menu-right">
+        <text class="status-dot {{isSubscribed ? 'on' : 'off'}}"></text>
+        <text class="status-text">{{isSubscribed ? '已订阅' : '未订阅'}}</text>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <view class="menu-item" bindtap="goAbout">
+      <view class="menu-left">
+        <text class="menu-icon">📋</text>
+        <text>关于周报</text>
+      </view>
+      <view class="menu-right"><text class="arrow">›</text></view>
+    </view>
+
+    <view class="menu-item" bindtap="clearCache">
+      <view class="menu-left">
+        <text class="menu-icon">🗑</text>
+        <text>清除缓存</text>
+      </view>
+      <view class="menu-right"><text class="arrow">›</text></view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <view class="app-name">南宁房价周报 v1.0</view>
+    <view class="copyright">数据仅供参考，不构成投资建议</view>
+  </view>
+</view>

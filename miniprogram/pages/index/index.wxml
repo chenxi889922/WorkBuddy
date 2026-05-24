@@ -1,0 +1,50 @@
+<!--pages/index/index.wxml - 首页-->
+<view class="container">
+  <!-- 周报头部卡片 -->
+  <view class="report-card">
+    <view class="week-label">{{weekLabel}}</view>
+    <view class="title">南宁房价周报</view>
+    <view class="update-time">更新于 {{updateTime}}</view>
+    <view class="summary-row">
+      <view class="summary-item">
+        <view class="num up">{{upCount}}</view>
+        <view class="label">涨价区域</view>
+      </view>
+      <view class="summary-item">
+        <view class="num">{{avgPrice}}</view>
+        <view class="label">全市均价(元/㎡)</view>
+      </view>
+      <view class="summary-item">
+        <view class="num down">{{downCount}}</view>
+        <view class="label">降价区域</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 区域价格列表 -->
+  <view class="section-title">各区域房价</view>
+  <view class="district-list">
+    <view
+      class="district-card"
+      wx:for="{{districts}}"
+      wx:key="district"
+      bindtap="goDetail"
+      data-name="{{item.district}}"
+    >
+      <view class="name">{{item.district}}</view>
+      <view class="right">
+        <view class="price">{{item.avg_price}}</view>
+        <view class="change {{item.change_rate >= 0 ? 'up' : 'down'}}">
+          {{item.change_rate >= 0 ? '↑' : '↓'}} {{item.change_rate >= 0 ? item.change_rate : -item.change_rate}}%
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-tip">数据来源：手动采集 · 每周一更新</view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view>加载中...</view>
+  </view>
+</view>

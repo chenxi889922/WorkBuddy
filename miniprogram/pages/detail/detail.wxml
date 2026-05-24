@@ -1,0 +1,47 @@
+<!--pages/detail/detail.wxml - 区域详情页-->
+<view class="container">
+  <view class="district-header" style="background:{{headerBg}}">
+    <view class="name">{{district}}</view>
+    <view class="price-row">
+      <view class="price">{{latestPrice}}</view>
+      <view class="unit">元/㎡</view>
+    </view>
+    <view class="change {{changeRate >= 0 ? 'up' : 'down'}}">
+      {{changeRate >= 0 ? '↑' : '↓'}} {{changeRate >= 0 ? changeRate : -changeRate}}%
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">近8周价格走势</view>
+    <!-- 简易柱状图（用view模拟） -->
+    <view class="chart">
+      <view class="chart-bars">
+        <view class="bar-wrap" wx:for="{{history}}" wx:key="week_label">
+          <view class="bar {{item.avg_price >= avgLine ? 'up' : 'down'}}"
+                style="height:{{item._barH}}rpx"
+          ></view>
+          <view class="bar-label">{{item._shortWeek}}</view>
+          <view class="bar-price">{{item.avg_price}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">历史数据</view>
+    <view class="history-table">
+      <view class="th">
+        <view class="td">周期</view>
+        <view class="td">均价(元/㎡)</view>
+        <view class="td">环比</view>
+      </view>
+      <view class="tr" wx:for="{{history}}" wx:key="week_label">
+        <view class="td">{{item._shortWeek}}</view>
+        <view class="td">{{item.avg_price}}</view>
+        <view class="td {{item.change_rate >= 0 ? 'up' : 'down'}}">
+          {{item.change_rate >= 0 ? '+' : ''}}{{item.change_rate}}%
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
